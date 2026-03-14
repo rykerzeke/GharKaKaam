@@ -1,0 +1,254 @@
+.grievance-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-2);
+}
+
+.grievance-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+}
+
+.grievance-step__number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  transition: all var(--duration-fast) var(--ease-smooth);
+  flex-shrink: 0;
+}
+
+.grievance-step--active .grievance-step__number {
+  background: var(--accent-primary);
+  color: white;
+  box-shadow: 0 0 0 4px var(--accent-primary-subtle);
+}
+
+.grievance-step--done .grievance-step__number {
+  background: var(--accent-success);
+  color: white;
+}
+
+.grievance-step__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.grievance-step--active .grievance-step__label {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.grievance-step--done .grievance-step__label {
+  color: var(--accent-success);
+}
+
+.grievance-step__connector {
+  width: 40px;
+  height: 2px;
+  background: var(--border-primary);
+  margin: 0 var(--space-2);
+}
+
+.grievance-step--done + .grievance-step__connector,
+.grievance-step--done .grievance-step__connector {
+  background: var(--accent-success);
+}
+
+/* ── Form Steps ── */
+.grievance-form__step {
+  min-height: 200px;
+}
+
+.grievance-form__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.grievance-form__category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.grievance-form__category:hover {
+  border-color: var(--cat-color, var(--accent-primary));
+  background: var(--accent-primary-subtle);
+}
+
+.grievance-form__category--selected {
+  border-color: var(--cat-color, var(--accent-primary));
+  background: var(--accent-primary-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.grievance-form__category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Form Fields ── */
+.grievance-form__field {
+  margin-bottom: var(--space-4);
+}
+
+.grievance-form__field label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.grievance-form__field input,
+.grievance-form__field textarea {
+  width: 100%;
+  padding: var(--space-3);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  transition: all var(--duration-fast) var(--ease-smooth);
+  resize: vertical;
+}
+
+.grievance-form__field input:focus,
+.grievance-form__field textarea:focus {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--accent-primary-subtle);
+}
+
+/* ── Dropzone ── */
+.grievance-form__dropzone {
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.grievance-form__dropzone:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-subtle);
+}
+
+/* ── Review ── */
+.grievance-form__review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grievance-form__review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-secondary);
+  font-size: var(--text-sm);
+}
+
+.grievance-form__review-row span {
+  color: var(--text-tertiary);
+}
+
+.grievance-form__review-row strong {
+  color: var(--text-primary);
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+/* ── Navigation ── */
+.grievance-form__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-secondary);
+}
+
+.grievance-form__back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.grievance-form__back:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.grievance-form__submit {
+  height: 40px;
+  padding: 0 var(--space-6);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.grievance-form__submit:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.grievance-form__submit:active {
+  transform: scale(0.98);
+}
+
+/* ── Success ── */
+.grievance-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12);
+}
+
+@media (max-width: 640px) {
+  .grievance-steps {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .grievance-step__connector {
+    display: none;
+  }
+}
